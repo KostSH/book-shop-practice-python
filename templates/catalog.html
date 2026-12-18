@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог книг — Чтение для умных{% endblock %}
+
+{% block content %}
+
+<section class="section">
+  <div class="section-title">
+    <span class="num">01</span>
+    <h2>Каталог книг</h2>
+  </div>
+
+  <form class="toolbar" method="get" action="{{ url_for('catalog') }}">
+    <input type="text" name="search" value="{{ search }}" placeholder="Поиск по названию или автору">
+    <select name="genre">
+      <option value="all">Все жанры</option>
+      {% for g in genres %}
+        <option value="{{ g['genre'] }}" {% if g['genre'] == genre %}selected{% endif %}>{{ g['genre'] }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Найти</button>
+  </form>
+
+  <div class="books">
+    {% for book in books %}
+      {% include 'card.html' %}
+    {% endfor %}
+  </div>
+
+  {% if books|length == 0 %}
+    <p class="hint">По вашему запросу ничего не нашлось. Попробуйте другое название.</p>
+  {% endif %}
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="num">02</span>
+    <h2>Корзина</h2>
+  </div>
+
+  <div class="cart-list">
+    {% if cart_books %}
+      {% for book in cart_books %}
+        <div class="cart-item">
+          <span>{{ book['title'] }} — {{ book['price'] }} ₽</span>
+          <form method="post" action="{{ url_for('cart_remove', book_id=book['id']) }}">
+            <button class="btn btn-small btn-outline" type="submit">Убрать</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="cart-empty">Корзина пока пустая. Добавьте книги из каталога.</p>
+    {% endif %}
+  </div>
+
+  <div class="cart-bottom">
+    <span>Итого: <strong>{{ total }} ₽</strong></span>
+    <form method="post" action="{{ url_for('make_order') }}">
+      <button class="btn" type="submit">Оформить заказ</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

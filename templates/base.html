@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Чтение для умных{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <span class="logo-mark">Ч</span>
+      <span>Чтение для умных</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="{{ url_for('index') }}">Главная</a>
+      <a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('account') }}">Личный кабинет</a>
+      {% if user and user['role'] == 'admin' %}
+        <a href="{{ url_for('admin') }}">Админ-панель</a>
+      {% endif %}
+      <div class="nav-user">
+        {% if user %}
+          <span>{{ user['name'] }}</span>
+          <a href="{{ url_for('logout') }}" class="btn btn-small logout-link">Выйти</a>
+        {% else %}
+          <span>Гость</span>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flashes">
+        {% for message in messages %}
+          <p class="msg ok">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h4>Чтение для умных</h4>
+      <p class="hint">Учебный проект по разработке модулей программного обеспечения для компьютерных систем.</p>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <p><a href="{{ url_for('index') }}">Главная</a></p>
+      <p><a href="{{ url_for('catalog') }}">Каталог</a></p>
+      <p><a href="{{ url_for('account') }}">Личный кабинет</a></p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p class="hint">г. Москва, ул. Учебная, 1</p>
+      <p class="hint">+7 (000) 000-00-00</p>
+      <p class="hint">admin@cdu.ru</p>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

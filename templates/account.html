@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет — Чтение для умных{% endblock %}
+
+{% block content %}
+
+{% if not user %}
+  <section class="section">
+    <div class="form-box">
+      <h3>Вы не вошли в аккаунт</h3>
+      <p class="hint">Личный кабинет открывается после входа.</p>
+      <p class="more"><a href="{{ url_for('index') }}#auth" class="btn">Перейти ко входу</a></p>
+    </div>
+  </section>
+{% else %}
+  <section class="section">
+
+    <div class="section-title">
+      <span class="num">01</span>
+      <h2>Профиль</h2>
+    </div>
+
+    <div class="profile">
+      <p>Имя: <strong>{{ user['name'] }}</strong></p>
+      <p>Почта: <strong>{{ user['email'] }}</strong></p>
+      <p>Роль:
+        <strong>
+          {% if user['role'] == 'admin' %}Администратор{% else %}Покупатель{% endif %}
+        </strong>
+      </p>
+    </div>
+
+    <div class="section-title mt">
+      <span class="num">02</span>
+      <h2>Мои заказы</h2>
+    </div>
+
+    {% if orders %}
+      {% for order in orders %}
+        <div class="order">
+          <p class="order-head">Заказ №{{ order['id'] }} от {{ order['date'] }} — {{ order['status'] }}</p>
+          <ul>
+            {% for item in order['items'] %}
+              <li>{{ item['title'] }} — {{ item['price'] }} ₽</li>
+            {% endfor %}
+          </ul>
+          <p class="price">{{ order['total'] }} ₽</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="hint">Заказов пока нет. Оформите первый заказ в каталоге.</p>
+    {% endif %}
+
+    <div class="section-title mt">
+      <span class="num">03</span>
+      <h2>Избранное</h2>
+    </div>
+
+    {% if favorites %}
+      <div class="books">
+        {% for book in favorites %}
+          {% include 'card.html' %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="hint">В избранном пока пусто.</p>
+    {% endif %}
+
+  </section>
+{% endif %}
+
+{% endblock %}

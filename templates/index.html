@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Чтение для умных — книжный интернет-магазин{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-badge">Учебный проект</span>
+    <h1>Чтение для <span>умных</span></h1>
+    <p>Книжный интернет-магазин, в котором удобно искать книги, складывать их в корзину и следить за заказами в личном кабинете.</p>
+    <div class="hero-buttons">
+      <a href="{{ url_for('catalog') }}" class="btn">Перейти в каталог</a>
+      <a href="#auth" class="btn btn-outline">Войти или зарегистрироваться</a>
+    </div>
+  </div>
+
+  <div class="stack" aria-hidden="true">
+    <div class="stack-book one"></div>
+    <div class="stack-book two"></div>
+    <div class="stack-book three"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="num">01</span>
+    <h2>Почему нас выбирают</h2>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="num">01</div>
+      <h3>Книги по жанрам</h3>
+      <p>В каталоге можно искать книги по названию, автору и выбрать нужный жанр.</p>
+    </div>
+    <div class="feature">
+      <div class="num">02</div>
+      <h3>Корзина и заказы</h3>
+      <p>Добавленные книги сохраняются в корзине, а заказ сразу появляется в личном кабинете.</p>
+    </div>
+    <div class="feature">
+      <div class="num">03</div>
+      <h3>Личный кабинет</h3>
+      <p>В кабинете видно свои данные, историю заказов и список избранных книг.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="num">02</span>
+    <h2>Новинки</h2>
+  </div>
+
+  <div class="books">
+    {% for book in books %}
+      {% include 'card.html' %}
+    {% endfor %}
+  </div>
+
+  <p class="more">
+    <a href="{{ url_for('catalog') }}" class="btn btn-outline">Смотреть весь каталог</a>
+  </p>
+</section>
+
+<section class="section" id="auth">
+  <div class="section-title">
+    <span class="num">03</span>
+    <h2>Вход и регистрация</h2>
+  </div>
+
+  {% if user %}
+    <div class="form-box">
+      <h3>Вы в системе</h3>
+      <p class="hint">Вы вошли как {{ user['name'] }} ({{ user['email'] }})</p>
+      <p class="more"><a href="{{ url_for('account') }}" class="btn btn-small">Открыть личный кабинет</a></p>
+    </div>
+  {% else %}
+    <div class="auth-forms">
+
+      <div class="form-box">
+        <h3>Вход</h3>
+        <p class="hint">Введите почту и пароль, чтобы попасть в личный кабинет.</p>
+
+        <form method="post" action="{{ url_for('login') }}">
+          <div class="field">
+            <label for="loginEmail">Почта</label>
+            <input type="email" id="loginEmail" name="email" placeholder="admin@cdu.ru" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Пароль</label>
+            <input type="password" id="loginPassword" name="password" placeholder="admin123" required>
+          </div>
+          <button class="btn" type="submit">Войти</button>
+        </form>
+
+        <p class="hint">Для проверки админ-панели: admin@cdu.ru / admin123</p>
+      </div>
+
+      <div class="form-box">
+        <h3>Регистрация</h3>
+        <p class="hint">Создайте аккаунт покупателя.</p>
+
+        <form method="post" action="{{ url_for('register') }}">
+          <div class="field">
+            <label for="regName">Имя</label>
+            <input type="text" id="regName" name="name" placeholder="Иван" required>
+          </div>
+          <div class="field">
+            <label for="regEmail">Почта</label>
+            <input type="email" id="regEmail" name="email" placeholder="ivan@mail.ru" required>
+          </div>
+          <div class="field">
+            <label for="regPassword">Пароль</label>
+            <input type="password" id="regPassword" name="password" placeholder="не короче 5 символов" required>
+          </div>
+          <div class="field">
+            <label for="regPassword2">Пароль ещё раз</label>
+            <input type="password" id="regPassword2" name="password2" placeholder="повторите пароль" required>
+          </div>
+          <button class="btn" type="submit">Зарегистрироваться</button>
+        </form>
+      </div>
+
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}

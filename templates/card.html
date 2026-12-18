@@ -1,0 +1,25 @@
+<div class="card">
+  <div class="cover" style="background: {{ book['color'] }}">
+    <span class="cover-genre">{{ book['genre'] }}</span>
+    <span class="cover-title">{{ book['title'] }}</span>
+    <span class="cover-author">{{ book['author'] }}</span>
+  </div>
+
+  <div class="card-body">
+    <h3>{{ book['title'] }}</h3>
+    <p class="author">{{ book['author'] }}</p>
+    <p class="price">{{ book['price'] }} ₽</p>
+
+    <div class="card-buttons">
+      <form method="post" action="{{ url_for('cart_add', book_id=book['id']) }}">
+        <button class="btn btn-small" type="submit">В корзину</button>
+      </form>
+
+      <form method="post" action="{{ url_for('toggle_favorite', book_id=book['id']) }}">
+        <button class="btn btn-small btn-outline" type="submit">
+          {% if book['id'] in favorites_ids %}В избранном{% else %}В избранное{% endif %}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
